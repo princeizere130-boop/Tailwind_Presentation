@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Group 9 presentation about Tailwind CSS Functions and Directives">
+    <title>Group 9 | Tailwind CSS Presentation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">GROUP <span>9</span></div>
+        <div class="slide-counter" id="slideCounter">01 / 13</div>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    </header>
+
+    <main class="presentation">
+
+        <!-- SLIDE 1: COVER -->
+        <section class="slide active">
+            <div class="cover-content">
+                <span class="eyebrow">KIGARAMA TSS • SOFTWARE DEVELOPMENT</span>
+
+                <h1>Tailwind CSS<br><span>Functions & Directives</span></h1>
+
+                <p class="subtitle">
+                    Understanding how Tailwind CSS works behind the scenes.
+                </p>
+
+                <div class="presenters">
+                    <div>
+                        <strong>Izere Prince</strong>
+                        <small>Presenter</small>
+                    </div>
+                    <div>
+                        <strong>Rutayisire Jackson</strong>
+                        <small>Presenter</small>
+                    </div>
+                    <div>
+                        <strong>Muganga Nelson</strong>
+                        <small>Presenter</small>
+                    </div>
+                </div>
+
+                <div class="teacher-mentor">
+                    <span class="teacher-label">OUR TEACHER & MENTOR</span>
+                    <h3>Mr. Steven</h3>
+                    <p>
+                        A knowledgeable and dedicated teacher who guides,
+                        inspires and supports learners in Software Development.
+                    </p>
+                    <span class="teacher-appreciation">
+                        Thank you for sharing your knowledge with us.
+                    </span>
+                </div>
+            </div>
+
+            <div class="cover-decoration">CSS</div>
+        </section>
+
+        <!-- SLIDE 2: INTRODUCTION -->
+        <section class="slide">
+            <span class="eyebrow">01 • INTRODUCTION</span>
+            <h2>What is Tailwind CSS?</h2>
+
+            <p class="lead">
+                Tailwind CSS is a utility-first CSS framework used to design
+                modern and responsive websites.
+            </p>
+
+            <div class="cards">
+                <article class="info-card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Fast Development</h3>
+                    <p>
+                        It helps developers build interfaces quickly using
+                        ready-made utility classes.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-icon">🎨</span>
+                    <h3>Customization</h3>
+                    <p>
+                        Developers can customize colors, spacing,
+                        typography and other design values.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-icon">📱</span>
+                    <h3>Responsive Design</h3>
+                    <p>
+                        It provides tools for creating websites that work
+                        on different screen sizes.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: OBJECTIVES -->
+        <section class="slide">
+            <span class="eyebrow">02 • LEARNING OBJECTIVES</span>
+            <h2>What will we learn?</h2>
+
+            <p class="lead">
+                By the end of this presentation, learners should understand
+                these five concepts.
+            </p>
+
+            <div class="objective-list">
+                <div>
+                    <span>01</span>
+                    <strong>@tailwind</strong>
+                    <small>Including Tailwind CSS layers in version 3</small>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <strong>@layer</strong>
+                    <small>Organizing custom CSS into layers</small>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <strong>@apply</strong>
+                    <small>Combining utility classes in custom CSS</small>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <strong>theme()</strong>
+                    <small>Accessing configured theme values</small>
+                </div>
+
+                <div>
+                    <span>05</span>
+                    <strong>screen()</strong>
+                    <small>Working with responsive breakpoints</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: OVERVIEW -->
+        <section class="slide">
+            <span class="eyebrow">03 • OVERVIEW</span>
+            <h2>Five important concepts</h2>
+
+            <div class="concept-grid">
+                <div>
+                    <code>@tailwind</code>
+                    <p>Includes Tailwind layers.</p>
+                </div>
+
+                <div>
+                    <code>@layer</code>
+                    <p>Organizes custom styles.</p>
+                </div>
+
+                <div>
+                    <code>@apply</code>
+                    <p>Reuses utility combinations.</p>
+                </div>
+
+                <div>
+                    <code>theme()</code>
+                    <p>Reads theme configuration.</p>
+                </div>
+
+                <div>
+                    <code>screen()</code>
+                    <p>Uses responsive breakpoints.</p>
+                </div>
+            </div>
+
+            <p class="note">
+                The examples in this presentation use Tailwind CSS version 3
+                syntax unless stated otherwise.
+            </p>
+        </section>
+
+        <!-- SLIDE 5: @TAILWIND -->
+        <section class="slide">
+            <span class="eyebrow">04 • CONCEPT ONE</span>
+            <h2>@tailwind Directive</h2>
+
+            <p class="lead">
+                The @tailwind directive is used in Tailwind CSS v3
+                to include its generated CSS layers.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">CSS — Tailwind v3</div>
+                <pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+            </div>
+
+            <div class="explanation">
+                <p>
+                    <strong>base:</strong>
+                    Adds basic styles and browser normalization.
+                </p>
+                <p>
+                    <strong>components:</strong>
+                    Provides a place for component-level styles.
+                </p>
+                <p>
+                    <strong>utilities:</strong>
+                    Adds utility classes such as flex, p-4 and text-center.
+                </p>
+            </div>
+
+            <p class="note">
+                Tailwind CSS v4 uses @import "tailwindcss"; as its main
+                CSS entry point instead.
+            </p>
+        </section>
+
+        <!-- SLIDE 6: @LAYER -->
+        <section class="slide">
+            <span class="eyebrow">05 • CONCEPT TWO</span>
+            <h2>@layer Directive</h2>
+
+            <p class="lead">
+                The @layer directive organizes custom CSS into Tailwind's
+                base, components or utilities layers.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">CSS Example — v3</div>
+                <pre><code>@layer components {
+  .btn-primary {
+    @apply bg-blue-600 text-white
+           px-4 py-2 rounded-lg;
+  }
+}</code></pre>
+            </div>
+
+            <div class="explanation">
+                <p>
+                    <strong>Base layer:</strong>
+                    For basic styles such as headings and body styles.
+                </p>
+                <p>
+                    <strong>Components layer:</strong>
+                    For reusable components such as buttons and cards.
+                </p>
+                <p>
+                    <strong>Utilities layer:</strong>
+                    For small reusable utility classes.
+                </p>
+            </div>
+
+            <p class="note">
+                Benefit: It helps organize CSS and allows Tailwind
+                to manage custom styles consistently.
+            </p>
+        </section>
+
+        <!-- SLIDE 7: @APPLY -->
+        <section class="slide">
+            <span class="eyebrow">06 • CONCEPT THREE</span>
+            <h2>@apply Directive</h2>
+
+            <p class="lead">
+                @apply allows developers to combine existing Tailwind
+                utility classes inside custom CSS rules.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">CSS Example</div>
+                <pre><code>.my-button {
+  @apply bg-blue-600 text-white
+         px-5 py-3 rounded-lg
+         font-bold;
+}</code></pre>
+            </div>
+
+            <div class="explanation">
+                <p>
+                    <strong>bg-blue-600:</strong>
+                    Sets a blue background.
+                </p>
+                <p>
+                    <strong>text-white:</strong>
+                    Makes the text white.
+                </p>
+                <p>
+                    <strong>px-5 py-3:</strong>
+                    Adds horizontal and vertical padding.
+                </p>
+                <p>
+                    <strong>rounded-lg:</strong>
+                    Makes the corners rounded.
+                </p>
+            </div>
+
+            <p class="note">
+                Benefit: It helps create reusable CSS classes when
+                the same utility combination is needed repeatedly.
+            </p>
+        </section>
+
+        <!-- SLIDE 8: THEME -->
+        <section class="slide">
+            <span class="eyebrow">07 • CONCEPT FOUR</span>
+            <h2>theme() Function</h2>
+
+            <p class="lead">
+                In Tailwind CSS v3, theme() accesses values from
+                the Tailwind configuration file.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">CSS Example</div>
+                <pre><code>.custom-card {
+  background-color: theme('colors.blue.600');
+  padding: theme('spacing.6');
+  border-radius: theme('borderRadius.lg');
+}</code></pre>
+            </div>
+
+            <div class="explanation">
+                <p>
+                    <strong>colors.blue.600:</strong>
+                    Reads a configured blue color.
+                </p>
+                <p>
+                    <strong>spacing.6:</strong>
+                    Reads a configured spacing value.
+                </p>
+                <p>
+                    <strong>borderRadius.lg:</strong>
+                    Reads a configured border radius.
+                </p>
+            </div>
+
+            <p class="note">
+                In Tailwind v4, CSS theme variables are commonly used
+                instead of the v3 theme() approach.
+            </p>
+        </section>
+
+        <!-- SLIDE 9: SCREEN -->
+        <section class="slide">
+            <span class="eyebrow">08 • CONCEPT FIVE</span>
+            <h2>screen() Function</h2>
+
+            <p class="lead">
+                In Tailwind CSS v3, screen() can access configured
+                screen breakpoints in CSS media queries.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">CSS Example — v3</div>
+                <pre><code>@media screen(md) {
+  .responsive-title {
+    font-size: 2rem;
+  }
+}</code></pre>
+            </div>
+
+            <div class="explanation">
+                <p>
+                    <strong>screen(md):</strong>
+                    Refers to the configured medium-screen breakpoint.
+                </p>
+                <p>
+                    <strong>Media query:</strong>
+                    Applies styles when the screen meets a condition.
+                </p>
+                <p>
+                    <strong>Responsive design:</strong>
+                    Helps a website adapt to different devices.
+                </p>
+            </div>
+
+            <p class="note">
+                In v4, responsive media queries are commonly written
+                with CSS breakpoints such as @media (min-width: 48rem).
+            </p>
+        </section>
+
+        <!-- SLIDE 10: PRACTICAL APPLICATION -->
+        <section class="slide">
+            <span class="eyebrow">09 • PRACTICAL APPLICATION</span>
+            <h2>How do these concepts work together?</h2>
+
+            <p class="lead">
+                A developer can use Tailwind directives and functions
+                to organize and reuse styles.
+            </p>
+
+            <div class="code-panel">
+                <div class="code-title">Example — Tailwind v3</div>
+                <pre><code>/* main.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .welcome-card {
+    @apply bg-blue-600 text-white
+           p-6 rounded-xl;
+  }
+}</code></pre>
+            </div>
+
+            <div class="demo-card">
+                <span>LIVE DESIGN EXAMPLE</span>
+                <h3>Welcome to our website!</h3>
+                <p>
+                    Tailwind CSS makes styling easier and more organized.
+                </p>
+                <button>Get Started</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: VERSION COMPARISON -->
+        <section class="slide">
+            <span class="eyebrow">10 • VERSION COMPARISON</span>
+            <h2>Tailwind CSS v3 vs v4</h2>
+
+            <p class="lead">
+                Tailwind CSS v4 introduces a CSS-first approach,
+                improved performance and a simpler setup.
+            </p>
+
+            <div class="comparison-table">
+                <div class="comparison-heading">
+                    <div>FEATURE</div>
+                    <div>TAILWIND V3</div>
+                    <div>TAILWIND V4</div>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>CSS Setup</strong>
+                    <code>
+                        @tailwind base;<br>
+                        @tailwind components;<br>
+                        @tailwind utilities;
+                    </code>
+                    <code>@import "tailwindcss";</code>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>Configuration</strong>
+                    <span>JavaScript config file<br>tailwind.config.js</span>
+                    <span>CSS-first configuration<br>@theme</span>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>Theme Values</strong>
+                    <span>theme('colors.blue.600')</span>
+                    <span>var(--color-blue-600)</span>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>Custom Utilities</strong>
+                    <span>@layer utilities</span>
+                    <span>@utility</span>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>Responsive Design</strong>
+                    <span>Breakpoint utilities and screen() in supported v3 workflows</span>
+                    <span>Breakpoint utilities and CSS media queries</span>
+                </div>
+
+                <div class="comparison-row">
+                    <strong>Browser Support</strong>
+                    <span>Supports older browsers than v4</span>
+                    <span>Requires modern browsers</span>
+                </div>
+            </div>
+
+            <div class="version-summary">
+                <p>
+                    <strong>Tailwind v3:</strong>
+                    Uses a JavaScript configuration approach and @tailwind directives.
+                </p>
+                <p>
+                    <strong>Tailwind v4:</strong>
+                    Uses a CSS-first approach and a simplified import.
+                </p>
+            </div>
+
+            <p class="note">
+                Important: Tailwind v4 still supports features such as @apply,
+                but some workflows and configuration methods have changed.
+            </p>
+        </section>
+
+        <!-- SLIDE 12: INTERACTIVE QUIZ -->
+        <section class="slide">
+            <span class="eyebrow">11 • KNOWLEDGE CHECK</span>
+            <h2>Interactive Tailwind CSS Quiz</h2>
+
+            <p class="lead">
+                Choose the best answer. You will receive feedback
+                after each question.
+            </p>
+
+            <div class="quiz-container">
+                <div class="quiz-progress-info">
+                    <span id="question-number">Question 1 of 5</span>
+                    <span id="progress-text">20%</span>
+                </div>
+
+                <div class="quiz-progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <h3 id="question" class="quiz-question"></h3>
+
+                <div id="options" class="quiz-options"></div>
+
+                <div
+                    id="feedback"
+                    class="quiz-feedback"
+                    aria-live="polite"
+                ></div>
+
+                <button id="next-btn" class="primary-btn" disabled>
+                    Next Question →
+                </button>
+
+                <div id="result" class="quiz-result hidden" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: CONCLUSION -->
+        <section class="slide final-slide">
+            <span class="eyebrow">12 • CONCLUSION</span>
+            <h2>Thank You!</h2>
+
+            <p class="lead">
+                Tailwind CSS helps developers build modern, reusable
+                and responsive user interfaces.
+            </p>
+
+            <div class="conclusion-list">
+                <p>✓ We learned about @tailwind.</p>
+                <p>✓ We explored @layer and @apply.</p>
+                <p>✓ We understood theme() and screen().</p>
+                <p>✓ We compared Tailwind CSS v3 and v4.</p>
+            </div>
+
+            <div class="closing-thanks">
+                <h3>Above All, We Thank God!</h3>
+                <p>
+                    We thank Almighty God for giving us knowledge,
+                    strength, wisdom and this opportunity to learn and present.
+                </p>
+                <strong>All glory and honor belong to God.</strong>
+            </div>
+
+            <div class="iptech-promo">
+                <div class="promo-content">
+                    <span class="promo-label">TECHNOLOGY PROMOTION</span>
+                    <h3>Discover IPTECH</h3>
+                    <p>
+                        Building digital ideas into reality through
+                        technology and software development.
+                    </p>
+
+                    <a
+                        href="https://iptech-1.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="iptech-link"
+                    >
+                        Visit IPTECH Website →
+                    </a>
+                </div>
+
+                <div class="qr-container">
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fiptech-1.vercel.app%2F"
+                        alt="Scan to visit IPTECH"
+                    >
+                    <p>Scan to visit IPTECH</p>
+                </div>
+            </div>
+
+            <h2 class="final-message">THANK YOU FOR YOUR ATTENTION!</h2>
+
+            <p class="mentor">
+                Presented by Group 9 • Kigarama TSS
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
